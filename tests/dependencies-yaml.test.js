@@ -99,3 +99,21 @@ test('every la-toolkit version falls in exactly one bucket', (t) => {
     t.true(hits.length <= 1, `${version} matches ${hits.join(', ')}`);
   }
 });
+
+test('alerts >= 5.2.5 builds with java 17, earlier 2.x-5.2.4 with 11', (t) => {
+  // alerts 5.2.5+ is compiled for Java 17 (class file 61); 5.2.0-5.2.4 are
+  // Java 11 (55). Overlapping java rules made consumers pick the wrong one.
+  const javaOf = (version) => {
+    const hits = Object.entries(deps.alerts)
+      .filter(([range]) => semver.satisfies(version, toNodeRange(range)))
+      .flatMap(([, reqs]) => reqs.filter((r) => r.java !== undefined).map((r) => r.java));
+    t.is(hits.length, 1, `alerts ${version} matches ${hits.length} java rules`);
+    return hits[0];
+  };
+  t.is(javaOf('1.9.0'), '8');
+  t.is(javaOf('2.0.0'), '11');
+  t.is(javaOf('5.2.4'), '11');
+  t.is(javaOf('5.2.5'), '17');
+  t.is(javaOf('5.3.1'), '17');
+  t.is(javaOf('6.2.1'), '17');
+});
