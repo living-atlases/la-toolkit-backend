@@ -68,3 +68,13 @@ nextgen-compat:
     from: '< 1.6.4'
     last-safe: '1.7.1'
     reason: no-community-image
+
+  # dashboard (the legacy stats war; atlas-index's dashboard-ui replaces it once it has an
+  # image): only 2.3 and later were built and published as livingatlases/dashboard
+  # (2.3, 2.4, 2.5.0, 2.5.1, 2.6). Below that there is no image to pull on a compose host,
+  # so steer the deployer to the newest published tag. 2.3+ also needs Java 11
+  # (dependencies.yaml), which the published images ship.
+  dashboard:
+    from: '< 2.3'
+    last-safe: '2.6'
+    reason: no-community-image
