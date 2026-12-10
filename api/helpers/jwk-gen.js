@@ -1,13 +1,4 @@
-const cp = require('child_process');
-const { defExecTimeout } = require('../libs/utils.js');
-
-const jwkGen = (size) => {
-  let out = cp.execSync(
-    `java -jar /usr/local/bin/jwk-gen.jar -t oct -s '${size}' | grep -v 'Full' | jq '.k' | sed 's/^"//' | sed 's/"$//g' | tr -d '\n'`,
-    { cwd: '/tmp', timeout: defExecTimeout}
-  );
-  return out.toString();
-};
+const { octKey } = require('../libs/jwk.js');
 
 module.exports = {
   friendlyName: 'jwk gen',
@@ -20,7 +11,7 @@ module.exports = {
     size: {
       type: 'number',
       example: 256,
-      description: 'The size.',
+      description: 'The size of the key, in bits.',
       required: true,
     },
   },
@@ -32,7 +23,7 @@ module.exports = {
   },
 
   fn: function (inputs, exits) {
-    let result = jwkGen(inputs.size);
+    let result = octKey(inputs.size);
     return exits.success(result);
   },
 };
