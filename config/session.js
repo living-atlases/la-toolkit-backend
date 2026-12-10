@@ -40,7 +40,7 @@ module.exports.session = {
    ***************************************************************************/
   store: (function(){
     try {
-      const MongoStore = require('connect-mongo');
+      const { MongoStore } = require('connect-mongo');
       return MongoStore.create({
         mongoUrl: process.env.DATABASE_URL,
         collectionName: 'sessions',

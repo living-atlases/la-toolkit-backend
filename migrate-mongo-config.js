@@ -3,13 +3,10 @@ const config = {
     // URL format: mongodb://username:password@host:port/database?authSource=admin
     url: process.env.DATABASE_URL || "mongodb://localhost:27017",
     databaseName: "la_toolkit",
-
-    options: {
-      useNewUrlParser: true, // (optional)
-      useUnifiedTopology: true, // (optional)
-      //   connectTimeoutMS: 3600000, // (optional)
-      //   socketTimeoutMS: 3600000, // (optional)
-    }
+    // The mongodb driver (>= 4) always uses the unified topology and the new
+    // URL parser, and rejects the legacy useNewUrlParser/useUnifiedTopology
+    // options, so none are passed here.
+    options: {}
   },
 
   // The migrations dir, can be an relative or absolute path. Only edit this when really necessary.
