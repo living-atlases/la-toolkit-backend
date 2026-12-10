@@ -10,7 +10,7 @@ test.before(() => {
       {
         hooks: { grunt: false },
         log: { level: 'warn' },
-        port: 13378,
+        port: 13379,
         // Own directory: ava runs files in parallel and `migrate: 'drop'` on a
         // shared .tmp/localDiskDb races with the other lifts.
         datastores: { default: { adapter: 'sails-disk', dir: '.tmp/localDiskDb-cmd-history' } },
