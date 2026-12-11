@@ -132,21 +132,10 @@ module.exports = {
      * > Be sure to use the right protocol!  ("http://" vs. "https://")         *
      *                                                                          *
      ***************************************************************************/
+    // Only the toolkit's own origins (api/libs/allowed-origins.js), not '*'.
     cors: {
-      // allRoutes: true,
-      // allowOrigins: [
-      //   'https://example.com',
-      /* `${
-       *   process.env.TOOLKIT_HTTPS != null &&
-       *   process.env.TOOLKIT_HTTPS === 'true'
-       *     ? 'https://'
-       *     : 'http://'
-       * }${
-       *   process.env.TOOLKIT_PUBLIC_URL != null
-       *     ? process.env.TOOLKIT_PUBLIC_URL
-       *     : 'localhost'
-       * }`, */
-      // ]
+      allRoutes: true,
+      allowOrigins: require('../../api/libs/allowed-origins.js').allowedOrigins(),
     },
   },
 
@@ -227,44 +216,9 @@ module.exports = {
    *                                                                          *
    ***************************************************************************/
   sockets: {
-    //
-    // If TOOLKIT_PUBLIC_URL is defined, restrict to that IP
-    // using `onlyAllowOrigins`, if not, allow all for now
-    //
-    // https://sailsjs.com/documentation/reference/configuration/sails-config-sockets#?beforeconnect
-    beforeConnect: process.env.TOOLKIT_PUBLIC_URL != null ? null : function(handshake, proceed) {
-      // Send back `true` to allow the socket to connect.
-      // (Or send back `false` to reject the attempt.)
-      //
-      // TODO: In a near future, add here user authorization
-      //
-      return proceed(undefined, true);
-    },
-    /***************************************************************************
-     *                                                                          *
-     * Uncomment the `onlyAllowOrigins` whitelist below to configure which      *
-     * "origins" are allowed to open socket connections to your Sails app.      *
-     *                                                                          *
-     * > Replace "https://example.com" etc. with the URL(s) of your app.        *
-     * > Be sure to use the right protocol!  ("http://" vs. "https://")         *
-     *                                                                          *
-     ***************************************************************************/
-    onlyAllowOrigins: [
-      'http://localhost',
-      'http://127.0.0.1',
-      `${
-        process.env.TOOLKIT_HTTPS != null &&
-        process.env.TOOLKIT_HTTPS === 'true'
-          ? 'https://'
-          : 'http://'
-      }${
-        process.env.TOOLKIT_PUBLIC_URL != null
-          ? process.env.TOOLKIT_PUBLIC_URL
-          : 'localhost'
-      }`,
-      //   'https://example.com',
-      //   'https://staging.example.com',
-    ],
+    // The same origins as the API (api/libs/allowed-origins.js). Without a
+    // beforeConnect, sails-hook-sockets enforces this list.
+    onlyAllowOrigins: require('../../api/libs/allowed-origins.js').allowedOrigins(),
     /***************************************************************************
      *                                                                          *
      * If you are deploying a cluster of multiple servers and/or processes,     *

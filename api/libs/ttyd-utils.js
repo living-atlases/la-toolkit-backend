@@ -109,7 +109,11 @@ const ttyd = async (
     console.log(`Resulting cwd: ${cwd}`);
     console.log(`Resulting preCmd: ${preCmd}`);
 
-    const extraArgs = `${once ? '--once ' : ''}`;
+    // In the image (no preCmd) ttyd listens on the loopback only: the browser
+    // reaches it through the backend's port (api/libs/ttyd-proxy.js). In
+    // development it runs in the la-toolkit-dev container and the backend
+    // outside it, so there it has to listen on the container's network.
+    const extraArgs = `${preCmd === '' ? '-i lo ' : ''}${once ? '--once ' : ''}`;
     // -t disableReconnect=true
     // --max-clients 1
     // --ping-interval keeps the websocket non-idle during long, quiet phases
