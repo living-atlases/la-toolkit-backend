@@ -37,6 +37,18 @@ test('ansiblewArgs keeps the plain ansible-playbook form', (t) => {
   );
 });
 
+test('ansiblewArgs runs a dry run in check mode only when asked', (t) => {
+  const vm = {...base, dockerCompose: false, dryRun: true};
+  t.is(ansiblewArgs(vm, true, 'u'), ' --user u all');
+  t.is(ansiblewArgs({...vm, check: true}, true, 'u'), ' --nodryrun --check --user u all');
+  // check without dryRun is a real deploy: it must not turn into a check.
+  t.is(ansiblewArgs({...vm, dryRun: false, check: true}, true, 'u'), ' --nodryrun --user u all');
+  t.regex(
+    ansiblewArgs({...base, dryRun: true, check: true}, true, 'u'),
+    /^ --nodryrun --check --ladocker=/
+  );
+});
+
 test('fastDeployCmd hands ansiblew\'s own line to fast-deploy.sh', (t) => {
   const cmd = fastDeployCmd(base, 'ubuntu', '/inv/p/p-inventories/', () => true);
   t.is(

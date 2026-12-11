@@ -16,8 +16,12 @@ const ansiblewArgs = (deployCmd, useAnsiblew, ansibleUser) => {
   if (deployCmd.onlyProperties) {
     cmd = cmd + (aw ? ' --properties' : ' --tags properties');
   }
+  // A dry run of ansiblew only prints the ansible-playbook lines. With check it runs
+  // them in Ansible's check mode: it reaches the servers and changes nothing. check
+  // acts only together with dryRun, so a backend or a client that does not know it
+  // falls back to printing, never to a real deploy.
   if (deployCmd.dryRun) {
-    cmd = cmd + (aw ? '' : ' --check');
+    cmd = cmd + (aw ? (deployCmd.check ? ' --nodryrun --check' : '') : ' --check');
   }
   if (!deployCmd.dryRun) {
     cmd = cmd + (aw ? ' --nodryrun' : '');
