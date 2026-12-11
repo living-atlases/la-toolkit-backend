@@ -40,7 +40,7 @@ const oid = () => new ObjectId().toString();
 function connect() {
   return io(`http://localhost:${PORT}`, {
     transports: ['websocket'],
-    query: '__sails_io_sdk_version=0.11.0',
+    query: { __sails_io_sdk_version: '0.11.0' },
     extraHeaders: { origin: 'http://localhost' },
     reconnection: false,
   });
